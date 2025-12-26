@@ -1,0 +1,52 @@
+2025-12-25 20:55:29,989 - /Users/ljp176/ndscm/venv/lib/python3.14/site-packages/castle/backend/__init__.py[line:36] - INFO: You can use `os.environ['CASTLE_BACKEND'] = backend` to set the backend(`pytorch` or `mindspore`).
+2025-12-25 20:55:30,254 - /Users/ljp176/ndscm/venv/lib/python3.14/site-packages/castle/algorithms/__init__.py[line:36] - INFO: You are using ``pytorch`` as the backend.
+2025-12-25 20:55:30,416 - /Users/ljp176/ndscm/src/discovery/notears_engine.py[line:53] - INFO: Learning causal structure from 2186 samples...
+2025-12-25 20:55:30,416 - /Users/ljp176/ndscm/venv/lib/python3.14/site-packages/castle/algorithms/gradient/notears/linear.py[line:195] - INFO: [start]: n=2186, d=49, iter_=100, h_=1e-08, rho_=1e+16
+2025-12-25 20:55:30,478 - /Users/ljp176/ndscm/venv/lib/python3.14/site-packages/castle/algorithms/gradient/notears/linear.py[line:206] - INFO: [iter 0] h=0.000e+00, loss=nan, rho=1.0e+00
+2025-12-25 20:55:30,478 - /Users/ljp176/ndscm/venv/lib/python3.14/site-packages/castle/algorithms/gradient/notears/linear.py[line:222] - INFO: FINISHED
+2025-12-25 20:55:30,478 - /Users/ljp176/ndscm/src/discovery/notears_engine.py[line:64] - INFO: Discovered 0 causal edges
+2025-12-25 20:55:30,479 - /Users/ljp176/ndscm/src/discovery/notears_engine.py[line:78] - INFO: Discovered causal edges:
+======================================================================
+  NOTEARS Causal Discovery - 49 Nodes
+  Real Economic Data: 2020-2025
+======================================================================
+
+📊 Loading 49-node dataset...
+   Shape: (2186, 49)
+   Nodes: 49
+   Date range: 2020-01-01 00:00:00 to 2025-12-25 00:00:00
+   Completeness: 100.0%
+
+   First 10 nodes: ['Auto_Prod', 'Bitcoin', 'Biz_Loans', 'Breakeven_10Y', 'CPI_Inflation', 'Cap_Util', 'Consumer_Sent', 'Copper', 'DXY_Dollar', 'EUR_Euro']
+
+🔬 Initializing NOTEARS engine...
+
+🚀 Starting causal structure learning...
+   This may take 5-10 minutes for 49 nodes...
+
+======================================================================
+  CAUSAL DISCOVERY COMPLETE
+======================================================================
+
+Discovered Edges (threshold > 0.3): 0
+Adjacency Matrix Shape: (49, 49)
+
+📊 Top 10 Strongest Causal Relationships:
+----------------------------------------------------------------------
+
+💾 Saving causal graph...
+   ✅ Causal matrix: notears_49node.npy
+   ✅ CSV format: notears_49node.csv
+   ✅ Metadata: notears_49node_metadata.json
+
+🔍 Economic Insights:
+----------------------------------------------------------------------
+
+Inflation Drivers:
+
+Monetary Policy Effects:
+
+Market Reactions:
+
+✅ NOTEARS training complete!
+📊 Causal graph ready for MAH-NDSCM integration

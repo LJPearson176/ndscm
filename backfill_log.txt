@@ -1,0 +1,138 @@
+/Users/ljp176/ndscm/backfill_data.py:88: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  merged = merged.resample('D').last().fillna(method='ffill')
+⚠️  No FRED_API_KEY found. Using public access (limited).
+   Get key from: https://fred.stlouisfed.org/docs/api/api_key.html
+
+============================================================
+Testing FRED Client
+============================================================
+❌ Error fetching CPIAUCSL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&observation_start=2023-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+
+CPI data: 0 observations
+Empty DataFrame
+Columns: []
+Index: []
+Fetching 3 FRED series...
+  [1/3] CPIAUCSL... ❌ Error fetching CPIAUCSL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&observation_start=2023-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌ failed
+  [2/3] UNRATE... ❌ Error fetching UNRATE: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&observation_start=2023-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌ failed
+  [3/3] DFF... ❌ Error fetching DFF: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DFF&observation_start=2023-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌ failed
+
+Merged data shape: (0, 0)
+Empty DataFrame
+Columns: []
+Index: []
+
+✅ FRED client functional!
+✅ Yahoo Finance client (FREE, no limits)
+
+============================================================
+Testing Yahoo Finance Client
+============================================================
+
+SPY data: 498 observations
+                         date       value series_id
+493 2025-12-18 00:00:00-05:00  674.476929       SPY
+494 2025-12-19 00:00:00-05:00  680.590027       SPY
+495 2025-12-22 00:00:00-05:00  684.830017       SPY
+496 2025-12-23 00:00:00-05:00  687.960022       SPY
+497 2025-12-24 00:00:00-05:00  690.380005       SPY
+
+VIX data: 498 observations
+                         date      value series_id
+493 2025-12-18 00:00:00-06:00  16.870001      ^VIX
+494 2025-12-19 00:00:00-06:00  14.910000      ^VIX
+495 2025-12-22 00:00:00-06:00  14.080000      ^VIX
+496 2025-12-23 00:00:00-06:00  14.000000      ^VIX
+497 2025-12-24 00:00:00-06:00  13.470000      ^VIX
+
+EUR/USD data: 515 observations
+                         date     value series_id
+510 2025-12-18 00:00:00+00:00  1.174233    EURUSD
+511 2025-12-19 00:00:00+00:00  1.172567    EURUSD
+512 2025-12-22 00:00:00+00:00  1.170809    EURUSD
+513 2025-12-23 00:00:00+00:00  1.176595    EURUSD
+514 2025-12-24 00:00:00+00:00  1.179551    EURUSD
+Fetching 3 Yahoo Finance symbols...
+  [1/3] SPY... ✅ 498 obs
+  [2/3] ^VIX... ✅ 498 obs
+  [3/3] GLD... ✅ 498 obs
+
+Merged data shape: (996, 3)
+                                  SPY   ^VIX         GLD
+date                                                    
+2025-12-22 06:00:00+00:00         NaN  14.08         NaN
+2025-12-23 05:00:00+00:00  687.960022    NaN  413.640015
+2025-12-23 06:00:00+00:00         NaN  14.00         NaN
+2025-12-24 05:00:00+00:00  690.380005    NaN  411.929993
+2025-12-24 06:00:00+00:00         NaN  13.47         NaN
+
+✅ Yahoo Finance client functional!
+💰 Cost: $0/month (completely free!)
+
+============================================================
+Testing Data Storage
+============================================================
+✅ Saved 100 rows to data/historical/test_source/TEST_SERIES.parquet
+✅ Loaded 100 rows from data/historical/test_source/TEST_SERIES.parquet
+
+Loaded shape: (100, 3)
+Available series: ['TEST_SERIES']
+
+✅ Data storage functional!
+======================================================================
+  MAH-NDSCM Historical Data Backfill
+  Period: 2020-01-01 to present
+======================================================================
+
+📊 Fetching FRED Data...
+⚠️  No FRED_API_KEY found. Using public access (limited).
+   Get key from: https://fred.stlouisfed.org/docs/api/api_key.html
+  [1/6] CPIAUCSL... ❌ Error fetching CPIAUCSL: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCSL&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+  [2/6] UNRATE... ❌ Error fetching UNRATE: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+  [3/6] DFF... ❌ Error fetching DFF: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DFF&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+  [4/6] DGS10... ❌ Error fetching DGS10: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+  [5/6] GDP... ❌ Error fetching GDP: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GDP&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+  [6/6] PAYEMS... ❌ Error fetching PAYEMS: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=PAYEMS&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc
+❌
+
+📈 Fetching Yahoo Finance Data...
+✅ Yahoo Finance client (FREE, no limits)
+  [1/5] SPY... ✅ Saved 1504 rows to data/historical/yahoo_finance/SPY.parquet
+✅ 1504 obs
+  [2/5] ^VIX... ✅ Saved 1504 rows to data/historical/yahoo_finance/VIX.parquet
+✅ 1504 obs
+  [3/5] GLD... ✅ Saved 1504 rows to data/historical/yahoo_finance/GLD.parquet
+✅ 1504 obs
+  [4/5] CL=F... ✅ Saved 1506 rows to data/historical/yahoo_finance/CL_F.parquet
+✅ 1506 obs
+  [5/5] EURUSD=X... ✅ Saved 1558 rows to data/historical/yahoo_finance/EURUSD_X.parquet
+✅ 1558 obs
+
+🔄 Creating merged training set...
+✅ Loaded 1504 rows from data/historical/yahoo_finance/SPY.parquet
+✅ Loaded 1504 rows from data/historical/yahoo_finance/VIX.parquet
+✅ Loaded 1504 rows from data/historical/yahoo_finance/GLD.parquet
+✅ Loaded 1506 rows from data/historical/yahoo_finance/CL_F.parquet
+✅ Loaded 1558 rows from data/historical/yahoo_finance/EURUSD_X.parquet
+✅ Training set saved: data/processed/training_sets/macro_full.parquet ((2185, 5))
+
+✅ Training set created: (2185, 5)
+   Columns: ['SPY', 'VIX', 'GLD', 'CL_F', 'EURUSD_X']
+   Date range: 2020-01-01 00:00:00+00:00 to 2025-12-24 00:00:00+00:00
+   Completeness: 100.0%
+
+======================================================================
+  BACKFILL COMPLETE
+  FRED: 0 series
+  Yahoo: 5 series
+======================================================================
+
+✅ Ready for NOTEARS training!

@@ -1,0 +1,171 @@
+[
+  {
+    "timestamp": 1766543864.1956632,
+    "trigger_event": {
+      "source_node": "Part",
+      "target_node": "2Y",
+      "interaction_type": "Excitatory",
+      "magnitude": 0.8,
+      "description": "Striking free trade deals could boost global economic growth by 0.5 percentage points."
+    },
+    "predicted_outcome": "Node 15 Value Delta: -0.1380",
+    "uncertainty": 0.0006811472121626139,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766543986.836875,
+    "trigger_event": {
+      "source_node": "Part",
+      "target_node": "Ret",
+      "interaction_type": "Excitatory",
+      "magnitude": 0.8,
+      "description": "Striking free trade deals and negotiating away tariffs could boost global economic growth by 0.5 percentage points."
+    },
+    "predicted_outcome": "Node 23 Value Delta: 0.0854",
+    "uncertainty": 0.0005257746088318527,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766544243.813548,
+    "trigger_event": {
+      "source_node": "Part",
+      "target_node": "2Y",
+      "interaction_type": "Excitatory",
+      "magnitude": 0.5,
+      "description": "Striking free trade deals and negotiating away tariffs could boost global economic growth by 0.5 percentage points."
+    },
+    "predicted_outcome": "Node 15 Value Delta: 0.1312",
+    "uncertainty": 0.0010585412383079529,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766544458.852798,
+    "trigger_event": {
+      "source_node": "Part",
+      "target_node": "2Y",
+      "interaction_type": "Excitatory",
+      "magnitude": 0.5,
+      "description": "Negotiating away tariffs and striking free trade deals could boost global economic growth by 0.5 percentage points."
+    },
+    "predicted_outcome": "Node 15 Value Delta: 0.0671",
+    "uncertainty": 0.0007102591916918755,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766544483.8112051,
+    "trigger_event": {
+      "source_node": "Part",
+      "target_node": "10Y",
+      "interaction_type": "Excitatory",
+      "magnitude": 0.5,
+      "description": "Striking free trade deals and negotiating away tariffs could boost global economic growth by 0.5 percentage points."
+    },
+    "predicted_outcome": "Node 14 Value Delta: 0.0786",
+    "uncertainty": 0.0004827226512134075,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766545129.482362,
+    "trigger_event": {
+      "source_node": "2Y",
+      "target_node": "Biz",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.6,
+      "description": "US seizure of Venezuelan oil tankers, framed as using energy for political pressure, is warned to negatively affect the global economy."
+    },
+    "predicted_outcome": "Node 39 Value Delta: -0.2235",
+    "uncertainty": 0.0005244821077212691,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766546238.324414,
+    "trigger_event": {
+      "source_node": "Ret",
+      "target_node": "ImpPx",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.5,
+      "description": "US warning to Maduro over seized oil tankers will have a negative impact on global economy"
+    },
+    "predicted_outcome": "Node 4 Value Delta: 0.2334",
+    "uncertainty": 0.0008210728410631418,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766547004.5334039,
+    "trigger_event": {
+      "source_node": "Ret",
+      "target_node": "ImpPx",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.8,
+      "description": "US warning to Maduro over seized oil tankers will have a negative impact on global economy"
+    },
+    "predicted_outcome": "Node 4 Value Delta: -0.0616",
+    "uncertainty": 9.027406485984102e-05,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766547079.5977118,
+    "trigger_event": {
+      "source_node": "Ret",
+      "target_node": "ImpPx",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.8,
+      "description": "US warning to Maduro over seized oil tankers will have a negative impact on global economy"
+    },
+    "predicted_outcome": "Node 4 Value Delta: -0.1416",
+    "uncertainty": 0.01322627067565918,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766547394.022225,
+    "trigger_event": {
+      "source_node": "Ret",
+      "target_node": "ImpPx",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.8,
+      "description": "US warning to Maduro's oil tanker seizure will have a negative impact on global economy"
+    },
+    "predicted_outcome": "Node 4 Value Delta: -0.0845",
+    "uncertainty": 0.0011663720943033695,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766547884.117109,
+    "trigger_event": {
+      "source_node": "Ret",
+      "target_node": "ImpPx",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.8,
+      "description": "US warning to Maduro over seized oil tankers will have a negative impact on global economy"
+    },
+    "predicted_outcome": "Node 4 Value Delta: 0.2707",
+    "uncertainty": 0.0038494826294481754,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766550295.298194,
+    "trigger_event": {
+      "source_node": "ImpPx",
+      "target_node": "CPI",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.5,
+      "description": "Negative impact on global economy"
+    },
+    "predicted_outcome": "Node 1 Value Delta: 0.0304",
+    "uncertainty": 0.00011817696940852329,
+    "hypothesis": "Consistent with known physics."
+  },
+  {
+    "timestamp": 1766550340.031373,
+    "trigger_event": {
+      "source_node": "Imp",
+      "target_node": "Fed",
+      "interaction_type": "Inhibitory",
+      "magnitude": 0.8,
+      "description": "Expectation of USD's worst annual performance in 8 years"
+    },
+    "predicted_outcome": "Node 13 Value Delta: -0.0924",
+    "uncertainty": 0.002067150315269828,
+    "hypothesis": "Consistent with known physics."
+  }
+]

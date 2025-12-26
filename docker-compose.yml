@@ -1,0 +1,24 @@
+services:
+  mission-control:
+    build: .
+    container_name: ndscm-brain
+    ports:
+      - "8501:8501"
+    environment:
+      # Keys will be passed from host env
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - FRED_API_KEY=${FRED_API_KEY}
+      - SERPER_API_KEY=${SERPER_API_KEY:-70f9b9b0cbf04249768aa110d2fc4353874548a2}
+      - SEMANTIC_SCHOLAR_KEY=${SEMANTIC_SCHOLAR_KEY}
+      # Wasabi Infinite Buffer Credentials
+      - WASABI_ACCESS_KEY=${WASABI_ACCESS_KEY}
+      - WASABI_SECRET_KEY=${WASABI_SECRET_KEY}
+      - S3_ENDPOINT_URL=${S3_ENDPOINT_URL:-https://s3.us-east-1.wasabisys.com}
+      # MosaicML needs AWS_ env vars often for compat
+      - AWS_ACCESS_KEY_ID=${WASABI_ACCESS_KEY}
+      - AWS_SECRET_ACCESS_KEY=${WASABI_SECRET_KEY}
+      - AWS_ENDPOINT_URL=${S3_ENDPOINT_URL:-https://s3.us-east-1.wasabisys.com}
+    volumes:
+      - ./epistemic_journal.json:/app/epistemic_journal.json
+

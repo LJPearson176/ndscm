@@ -1,0 +1,55 @@
+torch
+# Existing dependencies preserved above
+
+# ===== MAH-NDSCM v2.0 Phase 1: Foundation Upgrades =====
+# All libraries verified as permissive licenses (MIT/Apache 2.0/BSD)
+
+# Graph Neural Networks - Hierarchical Component
+torch-geometric==2.5.0  # MIT License
+torch-scatter==2.1.2  # MIT (PyG dependency)
+torch-sparse==0.6.18  # MIT (PyG dependency)
+
+# Neural Dynamics - Advanced ODE Framework
+torchdyn==1.0.6  # Apache 2.0
+
+# Causal Discovery - Differentiable Structure Learning
+gcastle==1.0.3  # Apache 2.0
+
+# Causal Inference - Reasoning & Refutation
+dowhy==0.11.1  # MIT
+
+# Multi-Agent Orchestration
+langgraph==0.2.28  # MIT
+langchain-core==0.3.29  # MIT (LangGraph dependency)
+
+# Vector Memory for Agent Long-term Recall
+qdrant-client==1.11.3  # Apache 2.0
+
+# License Auditing Tool
+pip-licenses==4.3.4  # MIT
+torchdiffeq
+numpy
+torchsde
+requests
+duckduckgo-search
+streamlit
+pyvis
+networkx
+openai
+matplotlib
+google-generativeai
+mosaicml-streaming
+boto3
+fredapi
+gdeltdoc
+pandas
+scikit-learn
+seaborn
+sentence-transformers
+spacy
+pandasai
+faker
+duckdb
+sqlalchemy
+sqlglot
+arxiv

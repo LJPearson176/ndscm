@@ -1,0 +1,192 @@
+"""
+PyG-Compatible Neural ODE Function
+Extends bridge.py to support PyTorch Geometric graph propagation in ODEs.
+"""
+
+import torch
+import torch.nn as nn
+from torch_geometric.data import Data
+from torch_geometric.nn import MessagePassing, GCNConv
+from typing import Optional
+
+class PyGODEFunc(MessagePassing):
+    """
+    Graph Neural ODE function using PyTorch Geometric message passing.
+    
+    Replaces dense matrix multiplication with sparse GNN operations:
+    dz/dt = f(z, t) = GNN(z, edge_index, edge_attr)
+    
+    Compatible with both torchdiffeq.odeint and torchdyn.NeuralODE.
+    """
+    
+    def __init__(self, node_dim: int, hidden_dim: int = 64, 
+                 num_layers: int = 2):
+        """
+        Args:
+            node_dim: Dimensionality of node features
+            hidden_dim: Hidden layer size for MLP
+            num_layers: Number of graph conv layers
+        """
+        super().__init__(aggr='add')  # "add" aggregation for sum of messages
+        
+        self.node_dim = node_dim
+        self.hidden_dim = hidden_dim
+        
+        # Message network (processes edge information)
+        self.message_mlp = nn.Sequential(
+            nn.Linear(2 * node_dim + 1, hidden_dim),  # [src, tgt, edge_weight]
+            nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim)
+        )
+        
+        # Update network (combines messages with current state)
+        self.update_mlp = nn.Sequential(
+            nn.Linear(node_dim + hidden_dim, hidden_dim),
+            nn.ReLU(),
+            nn.Linear(hidden_dim, node_dim)
+        )
+        
+        # Time embedding
+        self.time_mlp = nn.Sequential(
+            nn.Linear(1, node_dim),
+            nn.Tanh()
+        )
+    
+    def forward(self, t: torch.Tensor, data: Data) -> torch.Tensor:
+        """
+        ODE-compatible forward pass.
+        
+        Args:
+            t: Current time (scalar or [1] tensor)
+            data: PyG Data object with x, edge_index, edge_attr
+        
+        Returns:
+            dz/dt: Time derivative of node features [N, D]
+        """
+        # Extract components
+        z = data.x  # [N, D]
+        edge_index = data.edge_index  # [2, E]
+        edge_attr = data.edge_attr if data.edge_attr is not None else None
+        
+        # Add time-dependent forcing
+        t_scalar = t.item() if t.numel() == 1 else t[0].item()
+        t_embed = self.time_mlp(torch.tensor([[t_scalar]], device=z.device))
+        z_with_time = z + t_embed  # Broadcast across all nodes
+        
+        # Propagate messages
+        out = self.propagate(edge_index, x=z_with_time, edge_attr=edge_attr)
+        
+        # Update step
+        out = self.update_mlp(torch.cat([z, out], dim=-1))
+        
+        return out  # dz/dt
+    
+    def message(self, x_i, x_j, edge_attr):
+        """
+        Construct messages from source j to target i.
+        
+        Args:
+            x_i: Target node features [E, D]
+            x_j: Source node features [E, D]
+            edge_attr: Edge weights [E, 1]
+        
+        Returns:
+            messages: [E, hidden_dim]
+        """
+        # Concatenate: [target, source, edge_weight]
+        edge_features = torch.cat([x_i, x_j, edge_attr], dim=-1)
+        return self.message_mlp(edge_features)
+
+
+class DualModeODE(nn.Module):
+    """
+    Dual-mode ODE that can switch between legacy dense and PyG sparse.
+    
+    This allows gradual migration - start with use_pyg=False, then flip to True.
+    """
+    
+    def __init__(self, node_dim: int, num_nodes: int, 
+                 hidden_dim: int = 64, use_pyg: bool = False):
+        """
+        Args:
+            node_dim: Feature dimension per node
+            num_nodes: Total number of nodes in graph
+            hidden_dim: MLP hidden size
+            use_pyg: If True, use PyG; if False, use dense matrix
+        """
+        super().__init__()
+        
+        self.node_dim = node_dim
+        self.num_nodes = num_nodes
+        self.use_pyg = use_pyg
+        
+        # Dense mode (legacy)
+        self.dense_mlp = nn.Sequential(
+            nn.Linear(node_dim + num_nodes, hidden_dim),
+            nn.ReLU(),
+            nn.Linear(hidden_dim, node_dim)
+        )
+        
+        # Sparse mode (PyG)
+        self.pyg_func = PyGODEFunc(node_dim, hidden_dim)
+        
+        # Learnable adjacency (shared between both modes)
+        self.adjacency = nn.Parameter(torch.randn(num_nodes, num_nodes) * 0.1)
+    
+    def forward(self, t: torch.Tensor, z: torch.Tensor, 
+                data: Optional[Data] = None) -> torch.Tensor:
+        """
+        Args:
+            t: Time
+            z: Node features [N, D] (for dense mode) or ignored (for PyG mode)
+            data: PyG Data object (for PyG mode) or None (for dense mode)
+        
+        Returns:
+            dz/dt
+        """
+        if self.use_pyg:
+            # PyG mode: requires data object
+            assert data is not None, "PyG mode requires Data object"
+            return self.pyg_func(t, data)
+        else:
+            # Dense mode: legacy matrix multiply
+            # Combine node state with adjacency
+            A = torch.softmax(self.adjacency, dim=-1)  # Normalize
+            context = A @ z  # [N, D]
+            combined = torch.cat([z, context], dim=-1)
+            return self.dense_mlp(combined)
+    
+    def to_pyg_mode(self, threshold: float = 0.1):
+        """Switch from dense to PyG mode."""
+        self.use_pyg = True
+        
+    def to_dense_mode(self):
+        """Switch from PyG to dense mode."""
+        self.use_pyg = False
+
+
+# Example usage
+if __name__ == "__main__":
+    from src.graph.pyg_adapter import PyGAdapter
+    
+    # Setup
+    N, D = 50, 4
+    z0 = torch.randn(N, D)
+    adjacency = torch.randn(N, N) * 0.1
+    
+    # Create dual-mode model
+    model = DualModeODE(node_dim=D, num_nodes=N, use_pyg=False)
+    
+    # Test dense mode
+    print("Testing dense mode...")
+    dz_dense = model(torch.tensor([0.0]), z0, data=None)
+    print(f"Dense output shape: {dz_dense.shape}")
+    
+    # Switch to PyG mode
+    print("\nSwitching to PyG mode...")
+    model.to_pyg_mode()
+    data = PyGAdapter.to_pyg(adjacency, z0, threshold=0.05)
+    dz_pyg = model(torch.tensor([0.0]), z0, data=data)
+    print(f"PyG output shape: {dz_pyg.shape}")
+    
+    print("\n✅ Dual-mode ODE functional!")

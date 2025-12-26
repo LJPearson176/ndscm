@@ -1,0 +1,45 @@
+# Environment Variables (Secrets)
+.env
+.env.local
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+
+# Checkpoints & Logs
+*.log
+*.pth
+*.pt
+!src/model/weights/*.pth  # Allow tracking specific optimized weights if desired, otherwise ignore relevant ones
+checkpoints/
+logs/
+.agent/ 
+.gemini/
+
+# Data (Optional: Ignore raw/large data, keep processed schemas)
+# data/raw/
+# data/temp/
+# For now, we keep data/* to allow user to clone and run immediately as dataset is small enough (<100MB)

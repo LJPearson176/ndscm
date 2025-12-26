@@ -1,0 +1,164 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #111111;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 0, "label": "News", "shape": "dot", "size": 10.848589837551117, "title": "News\nMag: 0.17\nEntropy: 0.7403"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 1, "label": "CPI", "shape": "dot", "size": 10.939845517277718, "title": "CPI\nMag: 0.19\nEntropy: 0.6164"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 2, "label": "PCE", "shape": "dot", "size": 10.592542290687561, "title": "PCE\nMag: 0.12\nEntropy: 1.0481"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 3, "label": "Wage", "shape": "dot", "size": 10.878923758864403, "title": "Wage\nMag: 0.18\nEntropy: 0.9633"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 4, "label": "ImpPx", "shape": "dot", "size": 10.88757149875164, "title": "ImpPx\nMag: 0.18\nEntropy: 0.9143"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 5, "label": "PPI", "shape": "dot", "size": 10.960269793868065, "title": "PPI\nMag: 0.19\nEntropy: 0.6648"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 6, "label": "Oil", "shape": "dot", "size": 10.768789798021317, "title": "Oil\nMag: 0.15\nEntropy: 0.5080"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 7, "label": "Gas", "shape": "dot", "size": 11.168053150177002, "title": "Gas\nMag: 0.23\nEntropy: 0.8187"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 8, "label": "NatG", "shape": "dot", "size": 10.69454975426197, "title": "NatG\nMag: 0.14\nEntropy: 0.7552"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 9, "label": "Ship", "shape": "dot", "size": 10.76216995716095, "title": "Ship\nMag: 0.15\nEntropy: 0.8411"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 10, "label": "Tech", "shape": "dot", "size": 11.08931265771389, "title": "Tech\nMag: 0.22\nEntropy: 0.9455"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 11, "label": "Auto", "shape": "dot", "size": 11.24805636703968, "title": "Auto\nMag: 0.25\nEntropy: 0.7510"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 12, "label": "Cop", "shape": "dot", "size": 10.921004638075829, "title": "Cop\nMag: 0.18\nEntropy: 0.7726"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 13, "label": "Fed", "shape": "dot", "size": 11.11033707857132, "title": "Fed\nMag: 0.22\nEntropy: 0.8536"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 14, "label": "10Y", "shape": "dot", "size": 10.83131730556488, "title": "10Y\nMag: 0.17\nEntropy: 1.0241"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 15, "label": "2Y", "shape": "dot", "size": 10.77812060713768, "title": "2Y\nMag: 0.16\nEntropy: 0.8756"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 16, "label": "M2", "shape": "dot", "size": 10.66071592271328, "title": "M2\nMag: 0.13\nEntropy: 0.7768"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 17, "label": "FedA", "shape": "dot", "size": 10.93384437263012, "title": "FedA\nMag: 0.19\nEntropy: 0.9433"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 18, "label": "Sprd", "shape": "dot", "size": 11.139365211129189, "title": "Sprd\nMag: 0.23\nEntropy: 0.6770"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 19, "label": "DXY", "shape": "dot", "size": 10.936511009931564, "title": "DXY\nMag: 0.19\nEntropy: 0.7966"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 20, "label": "Unemp", "shape": "dot", "size": 11.145742237567902, "title": "Unemp\nMag: 0.23\nEntropy: 0.7557"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 21, "label": "Hous", "shape": "dot", "size": 10.794838964939117, "title": "Hous\nMag: 0.16\nEntropy: 0.7853"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 22, "label": "Home", "shape": "dot", "size": 10.622202306985855, "title": "Home\nMag: 0.12\nEntropy: 0.7781"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 23, "label": "Ret", "shape": "dot", "size": 10.72712130844593, "title": "Ret\nMag: 0.15\nEntropy: 1.0181"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 24, "label": "IndP", "shape": "dot", "size": 10.822494775056839, "title": "IndP\nMag: 0.16\nEntropy: 0.7558"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 25, "label": "VIX", "shape": "dot", "size": 10.903543308377266, "title": "VIX\nMag: 0.18\nEntropy: 0.8109"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 26, "label": "Sent", "shape": "dot", "size": 11.263629794120789, "title": "Sent\nMag: 0.25\nEntropy: 0.8477"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 27, "label": "Yuan", "shape": "dot", "size": 10.792042315006256, "title": "Yuan\nMag: 0.16\nEntropy: 0.8121"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 28, "label": "Euro", "shape": "dot", "size": 10.656489953398705, "title": "Euro\nMag: 0.13\nEntropy: 0.8541"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 29, "label": "Yen", "shape": "dot", "size": 10.705003440380096, "title": "Yen\nMag: 0.14\nEntropy: 0.5135"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 30, "label": "Food", "shape": "dot", "size": 10.923039242625237, "title": "Food\nMag: 0.18\nEntropy: 0.9961"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 31, "label": "Break", "shape": "dot", "size": 10.872561261057854, "title": "Break\nMag: 0.17\nEntropy: 0.9373"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 32, "label": "JOL", "shape": "dot", "size": 10.839134305715561, "title": "JOL\nMag: 0.17\nEntropy: 0.7765"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 33, "label": "RRP", "shape": "dot", "size": 10.839538872241974, "title": "RRP\nMag: 0.17\nEntropy: 0.8973"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 34, "label": "Prime", "shape": "dot", "size": 10.871889144182205, "title": "Prime\nMag: 0.17\nEntropy: 0.8623"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 35, "label": "Save", "shape": "dot", "size": 10.984360054135323, "title": "Save\nMag: 0.20\nEntropy: 0.7505"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 36, "label": "Cap", "shape": "dot", "size": 10.778886377811432, "title": "Cap\nMag: 0.16\nEntropy: 0.7787"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 37, "label": "BTC", "shape": "dot", "size": 10.625602155923843, "title": "BTC\nMag: 0.13\nEntropy: 0.7500"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 38, "label": "Strs", "shape": "dot", "size": 10.948099493980408, "title": "Strs\nMag: 0.19\nEntropy: 0.7736"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 39, "label": "Biz", "shape": "dot", "size": 10.740089118480682, "title": "Biz\nMag: 0.15\nEntropy: 0.7340"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 40, "label": "Mort", "shape": "dot", "size": 10.86202658712864, "title": "Mort\nMag: 0.17\nEntropy: 0.7404"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 41, "label": "Clm", "shape": "dot", "size": 10.802036225795746, "title": "Clm\nMag: 0.16\nEntropy: 0.8406"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 42, "label": "Part", "shape": "dot", "size": 10.710129663348198, "title": "Part\nMag: 0.14\nEntropy: 0.8069"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 43, "label": "Temp", "shape": "dot", "size": 10.821332708001137, "title": "Temp\nMag: 0.16\nEntropy: 0.7633"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 44, "label": "Exp", "shape": "dot", "size": 10.97065657377243, "title": "Exp\nMag: 0.19\nEntropy: 0.9055"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 45, "label": "Imp", "shape": "dot", "size": 10.87626576423645, "title": "Imp\nMag: 0.18\nEntropy: 0.7634"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 46, "label": "Prmt", "shape": "dot", "size": 10.669741705060005, "title": "Prmt\nMag: 0.13\nEntropy: 0.8660"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 47, "label": "Inv", "shape": "dot", "size": 10.615590959787369, "title": "Inv\nMag: 0.12\nEntropy: 0.6394"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 48, "label": "Veh", "shape": "dot", "size": 10.904569327831268, "title": "Veh\nMag: 0.18\nEntropy: 0.9041"}, {"borderColor": "#ffffff", "borderWidth": 2, "color": "#01fe00", "font": {"color": "white"}, "id": 49, "label": "Dur", "shape": "dot", "size": 10.823267549276352, "title": "Dur\nMag: 0.16\nEntropy: 0.7042"}]);
+                  edges = new vis.DataSet([]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "forceAtlas2Based": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.01,
+            "damping": 0.4,
+            "gravitationalConstant": -50,
+            "springConstant": 0.08,
+            "springLength": 100
+        },
+        "solver": "forceAtlas2Based",
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

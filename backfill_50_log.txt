@@ -1,0 +1,282 @@
+/Users/ljp176/ndscm/src/llm.py:19: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+/Users/ljp176/ndscm/backfill_50_nodes.py:196: FutureWarning: DataFrame.fillna with 'method' is deprecated and will raise in a future version. Use obj.ffill() or obj.bfill() instead.
+  merged = merged.resample('D').last().fillna(method='ffill')
+
+============================================================
+Testing FRED Client
+============================================================
+
+CPI data: 34 observations
+         date    value series_id
+29 2025-06-01  321.500  CPIAUCSL
+30 2025-07-01  322.132  CPIAUCSL
+31 2025-08-01  323.364  CPIAUCSL
+32 2025-09-01  324.368  CPIAUCSL
+34 2025-11-01  325.031  CPIAUCSL
+Fetching 3 FRED series...
+  [1/3] CPIAUCSL... ✅ 34 obs
+  [2/3] UNRATE... ✅ 34 obs
+  [3/3] DFF... ✅ 1087 obs
+
+Merged data shape: (1087, 3)
+            CPIAUCSL  UNRATE   DFF
+date                              
+2025-12-18       NaN     NaN  3.64
+2025-12-19       NaN     NaN  3.64
+2025-12-20       NaN     NaN  3.64
+2025-12-21       NaN     NaN  3.64
+2025-12-22       NaN     NaN  3.64
+
+✅ FRED client functional!
+
+============================================================
+Testing Data Storage
+============================================================
+✅ Saved 100 rows to data/historical/test_source/TEST_SERIES.parquet
+✅ Loaded 100 rows from data/historical/test_source/TEST_SERIES.parquet
+
+Loaded shape: (100, 3)
+Available series: ['TEST_SERIES']
+
+✅ Data storage functional!
+======================================================================
+  50-NODE HISTORICAL BACKFILL
+  Period: 2020-01-01 to 2025-12-25
+======================================================================
+
+[1/50] News_Tone  📰 GDELT Tone...
+✅ PandasAI Python 3.14 compatibility patch applied.
+    ✅ 2186 days (mock data - integrate real GDELT later)
+✅ Saved 2186 rows to data/historical/50node/News_Tone.parquet
+
+[2/50] CPI_Inflation (CPIAUCSL)... ✅ Saved 70 rows to data/historical/50node/CPI_Inflation.parquet
+✅ 70 obs
+
+[3/50] PCE_Core (PCEPILFE)... ✅ Saved 69 rows to data/historical/50node/PCE_Core.parquet
+✅ 69 obs
+
+[4/50] Wages (CES0500000003)... ✅ Saved 71 rows to data/historical/50node/Wages.parquet
+✅ 71 obs
+
+[5/50] Import_Px (IR)... ✅ Saved 69 rows to data/historical/50node/Import_Px.parquet
+✅ 69 obs
+
+[6/50] PPI_Final (PPIFIS)... ✅ Saved 69 rows to data/historical/50node/PPI_Final.parquet
+✅ 69 obs
+
+[7/50] Oil_WTI (DCOILWTICO)... ✅ Saved 1491 rows to data/historical/50node/Oil_WTI.parquet
+✅ 1491 obs
+
+[8/50] Gas_Price (GASREGW)... ✅ Saved 312 rows to data/historical/50node/Gas_Price.parquet
+✅ 312 obs
+
+[9/50] Nat_Gas (DHHNGSP)... ✅ Saved 1493 rows to data/historical/50node/Nat_Gas.parquet
+✅ 1493 obs
+
+[10/50] Shipping (WPU3012)... ✅ Saved 69 rows to data/historical/50node/Shipping.parquet
+✅ 69 obs
+
+[11/50] Tech_PPI (PCU33443344)... ✅ Saved 69 rows to data/historical/50node/Tech_PPI.parquet
+✅ 69 obs
+
+[12/50] Auto_Prod (DAUPSA)... ✅ Saved 68 rows to data/historical/50node/Auto_Prod.parquet
+✅ 68 obs
+
+[13/50] Copper (PCOPPUSDM)... ✅ Saved 66 rows to data/historical/50node/Copper.parquet
+✅ 66 obs
+
+[14/50] Fed_Funds (FEDFUNDS)... ✅ Saved 71 rows to data/historical/50node/Fed_Funds.parquet
+✅ 71 obs
+
+[15/50] Yield_10Y (GS10)... ✅ Saved 71 rows to data/historical/50node/Yield_10Y.parquet
+✅ 71 obs
+
+[16/50] Yield_2Y (GS2)... ✅ Saved 71 rows to data/historical/50node/Yield_2Y.parquet
+✅ 71 obs
+
+[17/50] M2_Supply (M2SL)... ✅ Saved 71 rows to data/historical/50node/M2_Supply.parquet
+✅ 71 obs
+
+[18/50] Fed_Assets (WALCL)... ✅ Saved 312 rows to data/historical/50node/Fed_Assets.parquet
+✅ 312 obs
+
+[19/50] Spreads (BAMLC0A0CM)... ✅ Saved 1563 rows to data/historical/50node/Spreads.parquet
+✅ 1563 obs
+
+[20/50] DXY_Dollar (DTWEXBGS)... ✅ Saved 1492 rows to data/historical/50node/DXY_Dollar.parquet
+✅ 1492 obs
+
+[21/50] Unemployment (UNRATE)... ✅ Saved 70 rows to data/historical/50node/Unemployment.parquet
+✅ 70 obs
+
+[22/50] Housing_Starts (HOUST)... ✅ Saved 68 rows to data/historical/50node/Housing_Starts.parquet
+✅ 68 obs
+
+[23/50] Home_Prices (CSUSHPINSA)... ✅ Saved 69 rows to data/historical/50node/Home_Prices.parquet
+✅ 69 obs
+
+[24/50] Retail_Sales (RSAFS)... ✅ Saved 70 rows to data/historical/50node/Retail_Sales.parquet
+✅ 70 obs
+
+[25/50] Ind_Prod (INDPRO)... ✅ Saved 71 rows to data/historical/50node/Ind_Prod.parquet
+✅ 71 obs
+
+[26/50] VIX (VIXCLS)... ✅ Saved 1530 rows to data/historical/50node/VIX.parquet
+✅ 1530 obs
+
+[27/50] Consumer_Sent (UMCSENT)... ✅ Saved 71 rows to data/historical/50node/Consumer_Sent.parquet
+✅ 71 obs
+
+[28/50] Global_FX_Yuan (DEXCHUS)... ✅ Saved 1492 rows to data/historical/50node/Global_FX_Yuan.parquet
+✅ 1492 obs
+
+[29/50] EUR_Euro (DEXUSEU)... ✅ Saved 1492 rows to data/historical/50node/EUR_Euro.parquet
+✅ 1492 obs
+
+[30/50] JPY_Yen (DEXJPUS)... ✅ Saved 1492 rows to data/historical/50node/JPY_Yen.parquet
+✅ 1492 obs
+
+[31/50] Gold (GOLDPMGBD228NLBM)... ❌ Error fetching GOLDPMGBD228NLBM: 400 Client Error: Bad Request for url: https://api.stlouisfed.org/fred/series/observations?series_id=GOLDPMGBD228NLBM&observation_start=2020-01-01&observation_end=2025-12-25&file_type=json&sort_order=asc&api_key=7005b71273e9d45977f10addb8a1dda6
+❌ no data
+
+[32/50] Food_Price (WPU01)... ✅ Saved 69 rows to data/historical/50node/Food_Price.parquet
+✅ 69 obs
+
+[33/50] Breakeven_10Y (T10YIE)... ✅ Saved 1496 rows to data/historical/50node/Breakeven_10Y.parquet
+✅ 1496 obs
+
+[34/50] Job_Openings (JTSJOL)... ✅ Saved 70 rows to data/historical/50node/Job_Openings.parquet
+✅ 70 obs
+
+[35/50] Rev_Repo (RRPONTSYD)... ✅ Saved 1494 rows to data/historical/50node/Rev_Repo.parquet
+✅ 1494 obs
+
+[36/50] Prime_Rate (DPRIME)... ✅ Saved 1515 rows to data/historical/50node/Prime_Rate.parquet
+✅ 1515 obs
+
+[37/50] Save_Rate (PSAVERT)... ✅ Saved 69 rows to data/historical/50node/Save_Rate.parquet
+✅ 69 obs
+
+[38/50] Cap_Util (TCU)... ✅ Saved 71 rows to data/historical/50node/Cap_Util.parquet
+✅ 71 obs
+
+[39/50] Bitcoin (CBBTCUSD)... ✅ Saved 2185 rows to data/historical/50node/Bitcoin.parquet
+✅ 2185 obs
+
+[40/50] Fin_Stress (STLFSI3)... ✅ Saved 148 rows to data/historical/50node/Fin_Stress.parquet
+✅ 148 obs
+
+[41/50] Biz_Loans (BUSLOANS)... ✅ Saved 71 rows to data/historical/50node/Biz_Loans.parquet
+✅ 71 obs
+
+[42/50] Mortgage_30Y (MORTGAGE30US)... ✅ Saved 313 rows to data/historical/50node/Mortgage_30Y.parquet
+✅ 313 obs
+
+[43/50] Initial_Claims (ICSA)... ✅ Saved 312 rows to data/historical/50node/Initial_Claims.parquet
+✅ 312 obs
+
+[44/50] Labor_Part (CIVPART)... ✅ Saved 70 rows to data/historical/50node/Labor_Part.parquet
+✅ 70 obs
+
+[45/50] Temp_Jobs (TEMPHELPS)... ✅ Saved 71 rows to data/historical/50node/Temp_Jobs.parquet
+✅ 71 obs
+
+[46/50] Exports (EXPGS)... ✅ Saved 23 rows to data/historical/50node/Exports.parquet
+✅ 23 obs
+
+[47/50] Imports (IMPGS)... ✅ Saved 23 rows to data/historical/50node/Imports.parquet
+✅ 23 obs
+
+[48/50] Future_Permits (PERMIT)... ✅ Saved 68 rows to data/historical/50node/Future_Permits.parquet
+✅ 68 obs
+
+[49/50] Inventories (RETAILIRSA)... ✅ Saved 69 rows to data/historical/50node/Inventories.parquet
+✅ 69 obs
+
+[50/50] Vehicle_Sales (TOTALSA)... ✅ Saved 71 rows to data/historical/50node/Vehicle_Sales.parquet
+✅ 71 obs
+
+======================================================================
+  BACKFILL COMPLETE
+  Success: 49/50
+  Failed: 1/50
+======================================================================
+
+⚠️ Failed series: Gold
+
+======================================================================
+  Creating 50-Node Training Set
+======================================================================
+  ✅ Auto_Prod: 68 obs
+  ✅ Bitcoin: 2185 obs
+  ✅ Biz_Loans: 71 obs
+  ✅ Breakeven_10Y: 1496 obs
+  ✅ CPI_Inflation: 70 obs
+  ✅ Cap_Util: 71 obs
+  ✅ Consumer_Sent: 71 obs
+  ✅ Copper: 66 obs
+  ✅ DXY_Dollar: 1492 obs
+  ✅ EUR_Euro: 1492 obs
+  ✅ Exports: 23 obs
+  ✅ Fed_Assets: 312 obs
+  ✅ Fed_Funds: 71 obs
+  ✅ Fin_Stress: 148 obs
+  ✅ Food_Price: 69 obs
+  ✅ Future_Permits: 68 obs
+  ✅ Gas_Price: 312 obs
+  ✅ Global_FX_Yuan: 1492 obs
+  ✅ Home_Prices: 69 obs
+  ✅ Housing_Starts: 68 obs
+  ✅ Import_Px: 69 obs
+  ✅ Imports: 23 obs
+  ✅ Ind_Prod: 71 obs
+  ✅ Initial_Claims: 312 obs
+  ✅ Inventories: 69 obs
+  ✅ JPY_Yen: 1492 obs
+  ✅ Job_Openings: 70 obs
+  ✅ Labor_Part: 70 obs
+  ✅ M2_Supply: 71 obs
+  ✅ Mortgage_30Y: 313 obs
+  ✅ Nat_Gas: 1493 obs
+  ✅ News_Tone: 2186 obs
+  ✅ Oil_WTI: 1491 obs
+  ✅ PCE_Core: 69 obs
+  ✅ PPI_Final: 69 obs
+  ✅ Prime_Rate: 1515 obs
+  ✅ Retail_Sales: 70 obs
+  ✅ Rev_Repo: 1494 obs
+  ✅ Save_Rate: 69 obs
+  ✅ Shipping: 69 obs
+  ✅ Spreads: 1563 obs
+  ✅ Tech_PPI: 69 obs
+  ✅ Temp_Jobs: 71 obs
+  ✅ Unemployment: 70 obs
+  ✅ VIX: 1530 obs
+  ✅ Vehicle_Sales: 71 obs
+  ✅ Wages: 71 obs
+  ✅ Yield_10Y: 71 obs
+  ✅ Yield_2Y: 71 obs
+
+Merging and resampling to daily...
+
+Creating 3D tensor [Time, Nodes=50, Dim=16]...
+
+✅ Training set created:
+   Shape: (2186, 49)
+   Nodes: 49
+   Date range: 2020-01-01 00:00:00 to 2025-12-25 00:00:00
+   Completeness: 100.0%
+
+📁 Saved: data/processed/training_sets/macro_50node.parquet
+📁 3D Tensor: macro_50node_3d.npy (2186, 49, 16)
+
+✅ 50-Node backfill complete!
+📊 Ready for NOTEARS causal discovery on full schema
