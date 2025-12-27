@@ -1,0 +1,39 @@
+{
+  "type": "fusion",
+  "sectors": [
+    "CORP",
+    "ENERGY",
+    "CODE",
+    "GEOPOL"
+  ],
+  "nodes": [
+    "MSFT_PRICE",
+    "GLEN_PRICE",
+    "XOM_PRICE",
+    "NVDA_PRICE",
+    "LMT_PRICE",
+    "TSMP_PRICE",
+    "URANIUM",
+    "OIL_BRENT",
+    "GAS_TTF",
+    "POWER_PJM",
+    "POWER_GER",
+    "LITHIUM",
+    "GAS_HENRY",
+    "GIT_LANGCHAIN",
+    "RUST_CRATES",
+    "NPM_DOWNLOADS",
+    "GIT_REACT",
+    "DOCKER_PULLS",
+    "GIT_PYTORCH",
+    "K8S_CONTRIB",
+    "EPU_GLOBAL",
+    "SANCTIONS_IDX",
+    "TAIWAN_STRAIT",
+    "EPU_GLOBAL_LAG5",
+    "SANCTIONS_IDX_LAG5",
+    "TAIWAN_STRAIT_LAG5"
+  ],
+  "edges": 14,
+  "sparsity": 0.9792899408284024
+}

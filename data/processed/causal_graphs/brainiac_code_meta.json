@@ -1,0 +1,14 @@
+{
+  "sector": "CODE",
+  "nodes": [
+    "DOCKER_PULLS",
+    "GIT_LANGCHAIN",
+    "GIT_PYTORCH",
+    "GIT_REACT",
+    "K8S_CONTRIB",
+    "NPM_DOWNLOADS",
+    "RUST_CRATES"
+  ],
+  "sparsity": 1.0,
+  "edges": 0
+}

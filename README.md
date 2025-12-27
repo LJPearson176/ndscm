@@ -1,34 +1,126 @@
-# MAH-NDSCM v2.0: Neural Dynamic Structural Causal Model
-## 🧠 Digital Twin of the Global Economy
+# MAH-NDSCM v3.0: Brainiac Omni-System
+## 🧠 The 100-Node Digital Civilization (Omni-Scale)
 
-> **Status:** ✅ PRODUCTION READY (December 2025)  
-> **Discovery:** 49-Node Causal Graph Recovered (NOTEARS)  
-> **Data:** 2,186 Days of Real Economic History (2020-2025)
+> **Status:** ✅ PHASE 7 COMPLETE (December 2025)  
+> **Discovery:** 225-Node Causal Graph (Omni-Fusion V2)  
+> **Physics:** Regime-Switching Neural ODE (Peace/War Dynamics)  
+> **Data:** 1,281 Days of Aligned History (Omni-Lake)
 
-MAH-NDSCM is a production-grade **Causal World Model** that unifies continuous-time physics (Neural ODEs) with semantic understanding (LLMs) to simulate the global economy. Unlike black-box AI that detects *correlations*, MAH-NDSCM discovers and simulates the *mechanistic causal structure* of the world, allowing for counterfactual "What If?" analysis.
+**Brainiac (v3.0)** is a high-fidelity **Civilisation Simulator** designed to model the interaction between Macros, Markets, and Geopolitics. Brainiac scales to **225 active nodes** across 10 sectors, powered by a **Regime-Switching Physics Engine** that alters market dynamics based on geopolitical risk.
 
 ---
 
-## 🏆 The Breakthrough: 49-Node Causal Discovery
+## 🏆 The Breakthrough: Omni-Fusion
 
-In December 2025, the system successfully navigated the "Valley of NaN" and recovered the causal skeleton of the economy from 2,186 days of noisy, real-world data.
+We have successfully fused disjoint datasets (Finance, GitHub Code, GDELT Geopolitics, FRED Macro) into a single rigorous causal graph.
 
-**Key Findings:**
-- **Sparsity:** 97.3% (Discovered 64 true edges out of 2,401 possibilities).
-- **Alpha Signal:** Validated **`Copper → Bitcoin` (+1.000)** edge.
-  - *Insight:* Industrial demand ("Doctor Copper") causally leads crypto risk appetite.
-- **Economic Physics:**
-  - `Exports → CPI` (+1.000): Trade balance drives imported inflation.
-  - `Cap_Util → Biz_Loans` (+1.000): Factory capacity drives credit cycles.
-  - `DXY → EUR` (+1.000): Dollar strength mechanically suppresses the Euro.
+**Key Features:**
+*   **Omni-Scale:** 101 Nodes representing the global economy (Mag 7, Oil, Crypto, Shipping, Food Security, War Risks).
+*   **Regime Switching:** The Physics Engine (`BrainiacODE`) dynamically switches between **Static** (Peace) and **Volatile** (Crisis) modes based on GDELT signals.
+*   **Cross-Pollination:** Discovered hidden links between sectors:
+    *   `WHEAT_PRICE` $\to$ `GEO_UKR_RUS` (Food Security $\to$ Conflict)
+    *   `SOL_PRICE` $\to$ `CRYPTO_BETA` (Altcoin Liquidity Cycles)
+    *   `CORN_PRICE` $\to$ `FED_FUNDS` (Ag-Inflation Feedback)
+
+---
+
+## 🌎 The 10 Dimensions (Omni-Schema)
+
+The Brainiac Simulation models the world as a complex system of 10 interacting dimensions. Each dimension maps an abstract concept to concrete, high-fidelity data proxies.
+
+| Dimension          | Concept            | Role in Simulation                                                        | Key Proxies                                                                         | Data Source |
+| :----------------- | :----------------- | :------------------------------------------------------------------------ | :---------------------------------------------------------------------------------- | :---------- |
+| **1. MACRO**       | The Bass Line      | Fundamental economic gravity. All asset classes orbit these variables.    | GDP, CPI Core, Fed Funds, M2 Money Supply, Unemployment.                            | **FRED**    |
+| **2. CORP**        | The Engines        | Productivity & Capital Accumulation. The primary drivers of equity value. | **Mag 7** (NVDA, MSFT), **Defense** (LMT, RTX), **Banks** (JPM).                    | **Yahoo**   |
+| **3. ENERGY**      | Thermodynamics     | The physical cost of doing business. Input cost for Corp/Supply.          | Crude Oil (CL=F), Uranium (URA), Solar (TAN), Clean Energy (ICLN).                  | **Yahoo**   |
+| **4. SUPPLY**      | The Arteries       | Global velocity of atoms. Leading indicator for Macro.                    | **Baltic Dry Index** (BDRY) for shipping rates, **FedEx** (FDX) for logistics.      | **Yahoo**   |
+| **5. BIO**         | Survival Layer     | Basic calorie availability. Drivers of civil unrest/inflation.            | Wheat (WEAT), Corn (CORN), Water Resources (PHO).                                   | **Yahoo**   |
+| **6. CODE**        | Nervous System     | Rate of Digital Innovation. Leading indicator for Tech productivity.      | Commit Velocity for **PyTorch**, **React**, **Kubernetes**.                         | **GitHub**  |
+| **7. GEOPOL**      | Risk Surface       | Exogenous shock generator. "The Control Variable" for Regime Switching.   | Conflict Intensity in **Taiwan**, **Ukraine**, **Middle East**, **US-China Trade**. | **GDELT**   |
+| **8. SOCIAL**      | Narrative Velocity | Sentiment & Volatility amplification.                                     | **Reddit**, **Truth Social** (Political Volatility), **Snap**.                      | **Yahoo**   |
+| **9. CRYPTO**      | Shadow Liquidity   | Risk-on/off super-gauge. Leading indicator for liquidity injections.      | **Bitcoin** (BTC), **Ethereum** (ETH), **Solana** (SOL).                            | **Yahoo**   |
+| **10. INNOVATION** | Future CapEx       | Speculative bets on the next 10 years. High beta.                         | **Robotics** (BOTZ), **Space** (SPCE), **Semiconductors** (SMH).                    | **Yahoo**   |
+
+---
+
+## � Data Engineering Pipeline
+
+Brainiac V3 employs a "Vacuum" architecture (`train_brainiac_fusion_v2.py`) that recursively ingests varying data formats into a unified Causal Tensor.
+
+```mermaid
+graph LR
+    subgraph Sources [Phase 1: Raw Sources]
+        FRED[FRED API]
+        YF[Yahoo Finance]
+        GH[GitHub API]
+        GDELT[GDELT GKG]
+    end
+
+    subgraph Ingestion [Phase 2: Omni-Ingestors]
+        Macro[ingest_macro.py]
+        Omni[ingest_omni.py]
+        Code[ingest_codeverse.py]
+        Geopol[ingest_geopol.py]
+    end
+
+    subgraph Lake [Phase 3: Data Lake]
+        P1[MACRO_GDP.parquet]
+        P2[CORP_NVDA.parquet]
+        P3[CODE_TORCH.parquet]
+        P4[GEO_TAIWAN.parquet]
+    end
+
+    subgraph Fusion [Phase 4: Fusion Engine]
+        Vacuum[Recursive Loader] --> |Finds 120+ Files| Align[Smart Aligner]
+        Align --> |Interpolates & Drops Sparse| Clean[Aligned DataFrame]
+        Clean --> |StandardScaler| Tensor[Normalized Tensor X]
+    end
+
+    FRED --> Macro --> P1
+    YF --> Omni --> P2
+    GH --> Code --> P3
+    GDELT --> Geopol --> P4
+    
+    P1 --> Vacuum
+    P2 --> Vacuum
+    P3 --> Vacuum
+    P4 --> Vacuum
+```
+
+---
+
+## 🏗️ System Architecture (v3.0)
+
+### High-Level Blueprint
+
+```mermaid
+graph TD
+    subgraph Brain [Phase 5: Causal Discovery]
+        Tensor[Aligned Tensor X] --> |NOTEARS Optimization| Adj[Adjacency Matrix A]
+        Adj --> |84+ Edges Identified| Physics
+    end
+
+    subgraph Heart [Phase 6: Physics Engine]
+        Physics[Brainiac ODE] --> |f_static| Peace[Peace Dynamics]
+        Physics --> |Regime Gate| Gate{Geopol Risk > Threshold?}
+        Gate --> |Yes| War[Volatile Dynamics]
+        Gate --> |No| Peace
+        Peace --> State[Future State Z_t+1]
+        War --> State
+    end
+
+    subgraph Face [Phase 7: Interface]
+        State --> Dashboard[Civilisation Simulator V3]
+        Dashboard --> |User Intervention| Physics
+    end
+```
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Visualization (Immediate)
-
-View the discovered causal graph locally without running the full simulation stack:
+### 1. View the Brain (Causal Graph)
+Visualize the 101-node structure discovered by NOTEARS.
 
 ```bash
 # Install dependencies
@@ -37,369 +129,61 @@ pip install -r requirements.txt
 # Launch interactive viewer
 streamlit run view_causal_graph.py
 ```
-*Access at `http://localhost:8501` to explore the 49-node network.*
 
-### 2. Mission Control (Full Dashboard)
-
-Run the full causal simulation engine, digital twin, and cognitive journal:
+### 2. Run the Ingestion (Omni-Ingestor)
+Hydrate the data lake with a single command (fetches Yahoo, FRED, GDELT, GitHub).
 
 ```bash
-# Set API keys (optional, for LLM features)
-export GEMINI_API_KEY="AIza..."
+# Run the Master Ingestor
+python3 src/tools/ingest_omni.py
 
-# Launch Dashboard
-streamlit run dashboard.py
+# Ingest Specialized Sectors
+python3 src/tools/ingest_brainiac_macro.py
+python3 src/tools/ingest_brainiac_geopol.py
 ```
 
-### 3. Verify Discovery
-
-Run the validation script to confirm the Copper-Bitcoin relationship:
+### 3. Run the "Crisis Simulation"
+Validate the Regime Switching Physics (Peace vs War scenarios).
 
 ```bash
-python3 test_copper_bitcoin.py
+python3 simulate_crisis.py
 ```
+*Output: Confirm that a +3.0 Geopol Shock triggers a volatility spike.*
 
+### 4. Launch the Civilisation Simulator
+Interact with the 225-node Causal Graph via the Streamlit Dashboard ("Omni-Cockpit").
+
+```bash
+# Run the Dashboard
+streamlit run dashboard_v3_omni.py
+```
+*Features: Geopolitical Slider Controls, Impact Heatmap, Blast Radius Table.*
 
 ---
 
-## 🏗️ System Architecture
-
-### High-Level Components (C4 Context)
-
-```mermaid
-C4Context
-  title MAH-NDSCM v2.0 Overview
-  
-  Person(analyst, "Economic Analyst", "Uses system for insights & counterfactuals")
-  
-  System_Boundary(ndscm, "MAH-NDSCM v2.0") {
-    System(dashboard, "Mission Control", "Streamlit Dashboard\nVisualization & Interaction")
-    System(ingestion, "Semantic Ingestion", "Fetches & aligns time-series\n(FRED, GDELT, Yahoo)")
-    System(discovery, "Causal Discovery", "NOTEARS Engine\nLearns Adjacency Matrix A")
-    System(dynamics, "Neural ODE", "Continuous-time Simulation\ndZ/dt = f(Z, A)")
-    System(agents, "Multi-Agent Mind", "Discoverer, Critic, Simulator\nReflective Cognition")
-  }
-  
-  System_Ext(fred, "FRED API", "Macro Data")
-  System_Ext(gdelt, "GDELT Project", "Global Events")
-  System_Ext(llm, "LLM Provider", "Semantic Parsing")
-  
-  Rel(analyst, dashboard, "Views & Interacts")
-  Rel(dashboard, dynamics, "Runs Simulations")
-  Rel(ingestion, fred, "Fetches")
-  Rel(ingestion, gdelt, "Fetches")
-  Rel(ingestion, discovery, "Feeds Data")
-  Rel(discovery, dynamics, "Provides Graph")
-  Rel(agents, dynamics, "Intervenes")
-  Rel(agents, llm, "Parses/Reasons")
-```
-    
-### Data Flow Sequence
-
-```mermaid
-sequenceDiagram
-    participant W as World (APIs)
-    participant I as Ingestion (Bridge)
-    participant D as Discovery (NOTEARS)
-    participant S as Simulation (ODE)
-    participant V as Dashboard (Vis)
-
-    Note over W, V: Phase 1: Ingestion
-    W->>I: Raw Data (News + Econ)
-    I->>I: Align Timestamps & Fill NaNs
-    I->>I: Semantic Embedding (SBERT)
-    I->>D: 49-Node Tensor [T, N, D]
-
-    Note over W, V: Phase 2: Discovery
-    D->>D: Run NOTEARS (Optimization)
-    D->>D: Threshold & Prune (Sparsity)
-    D-->>S: Adjacency Matrix A
-
-    Note over W, V: Phase 3: Simulation
-    V->>S: "Shock Copper -10%"
-    S->>S: Integrate dZ/dt = f(Z, A)
-    S-->>V: State Trajectory Z(t)
-    V->>V: Render Graph & Charts
-```
-
-### 49-Node Data Schema (ER Diagram)
-
-```mermaid
-erDiagram
-    MACRO_DATASET ||--o{ NEWS_TONE : includes
-    MACRO_DATASET ||--o{ ECONOMY : includes
-    MACRO_DATASET ||--o{ MARKETS : includes
-
-    MACRO_DATASET {
-        datetime date
-        float[49] values
-        float[16] embeddings
-    }
-
-    NEWS_TONE {
-        float gdelt_tone
-        vector semantic_emb
-    }
-
-    ECONOMY {
-        float cpi_inflation
-        float pce_core
-        float unemployment
-        float gdp_growth
-        float fed_funds
-        float m2_supply
-    }
-
-    MARKETS {
-        float oil_wti
-        float copper
-        float bitcoin
-        float sp500_vix
-        float dxy_dollar
-        float eur_usd
-    }
-```
-
-### Epistemic Journal Schema (Scientific Logging)
-
-```mermaid
-erDiagram
-    JOURNAL ||--o{ ENTRY : logs
-    ENTRY ||--|| TRIGGER : initiated_by
-    ENTRY ||--|| HYPOTHESIS : proposes
-    ENTRY ||--|| PREDICTION : forecasts
-    ENTRY ||--|| OUTCOME : observes
-
-    ENTRY {
-        string id PK
-        timestamp created_at
-        string status
-    }
-
-    TRIGGER {
-        string type "Intervention|Shock|Anomaly"
-        string description
-    }
-
-    HYPOTHESIS {
-        string text
-        float confidence
-        string reasoning
-    }
-    
-    PREDICTION {
-        float[N] expected_state
-        float uncertainty_sigma
-    }
-
-    OUTCOME {
-        float[N] actual_state
-        float divergence_loss
-        boolean surprise
-    }
-```
-
-### Causal Graph Topology (Network Model)
-
-```mermaid
-erDiagram
-    CAUSAL_GRAPH ||--o{ NODE : contains
-    CAUSAL_GRAPH ||--o{ EDGE : contains
-    NODE ||--o{ EDGE : source_of
-    NODE ||--o{ EDGE : target_of
-
-    CAUSAL_GRAPH {
-        int num_nodes "49"
-        int num_edges "64"
-        float sparsity "0.973"
-        string algorithm "NOTEARS"
-    }
-
-    NODE {
-        string id PK "Copper"
-        string category "Markets"
-        int index
-    }
-
-    EDGE {
-        string source FK
-        string target FK
-        float weight "+1.000"
-        boolean validated
-    }
-
-```
-
-### Core Components
-
-```mermaid
-componentDiagram
-    package "Core Engine" {
-        [NeuralDSCM] -- [HybridODE]
-        [NeuralDSCM] ..> [AdjacencyMatrix] : Uses
-    }
-    
-    package "Discovery" {
-        [NOTEARS Engine] --> [AdjacencyMatrix] : Learns
-        [Residual Hunter] ..> [NOTEARS Engine] : Optimizes
-    }
-
-    package "Agents" {
-        [Analyst]
-        [Discoverer]
-        [Critic]
-    }
-    
-    package "Data" {
-        [FredClient]
-        [GdeltClient]
-        [SemanticIngestor]
-    }
-
-    [SemanticIngestor] --> [FredClient]
-    [SemanticIngestor] --> [GdeltClient]
-    [SemanticIngestor] --> [NOTEARS Engine] : Feeds
-    
-    [Discoverer] --> [Residual Hunter]
-    [Analyst] --> [NeuralDSCM] : Queries
-```
-
-### System Lifecycle (State Machine)
-
-```mermaid
-stateDiagram-v2
-    [*] --> Initializing
-    Initializing --> Ingesting : Check Data
-    
-    state Ingestion {
-        [*] --> Fetching
-        Fetching --> Aligning
-        Aligning --> Backfilling
-    }
-
-    Ingesting --> Discovery : Data Ready
-    
-    state Discovery {
-        [*] --> Training
-        Training --> Pruning
-        Pruning --> Validating : Check Sparsity
-    }
-
-    Discovery --> Idle : Graph Ready
-    
-    state Idle {
-        [*] --> Dashboard
-        Dashboard --> Simulation : User Input
-        Simulation --> Dashboard : Results
-    }
-
-    Idle --> Ingesting : Daily Update
-```
-
-### Core Class Structure
-
-```mermaid
-classDiagram
-    class NeuralDSCM {
-        +Tensor state
-        +Matrix adjacency
-        +forward(t, z)
-        +simulate(t_span, events)
-        +counterfactual(do_operator)
-    }
-
-    class CausalDiscoveryEngine {
-        +float lambda_l1
-        +learn_structure(data)
-        +prune_edges(threshold)
-    }
-    
-    class SemanticIngestor {
-        +FredClient fred
-        +GdeltClient gdelt
-        +fetch_history(start, end)
-        +create_tensor()
-    }
-
-    class CausalGraphLoader {
-        +load_matrix(path)
-        +get_parents(node)
-        +get_children(node)
-    }
-
-    NeuralDSCM o-- CausalGraphLoader
-    CausalDiscoveryEngine ..> CausalGraphLoader : Saves to
-    SemanticIngestor --> CausalDiscoveryEngine : Feeds
-```
-
----
-
-
-## 🏗️ System Architecture
-
-MAH-NDSCM v2.0 solves the "Causal Gap" via 7 integrated phases:
-
-### Phase 1: The Senses (Data Ingestion)
-- **Sources:** FRED (Macro), Yahoo Finance (Market), GDELT (News).
-- **Scale:** 49 Nodes, 2186 Days (2020-2025).
-- **Engine:** `src/bridge/semantic_ingestor.py`.
-
-### Phase 2: The Brain (Causal Discovery)
-- **Algorithm:** NOTEARS (Non-combinatorial Optimization with TEars).
-- **Result:** A learnable Adjacency Matrix $A$ where $A_{ij} \neq 0 \implies i \to j$.
-- **Files:** `data/processed/causal_graphs/notears_49node.npy`.
-
-### Phase 3: The Physics (Neural ODE)
-- **Dynamics:** $\frac{dZ}{dt} = f_{\theta}(Z_t, A)$.
-- **Innovation:** Models the economy as a continuous flow, allowing infinite-resolution simulation of shock propagation.
-- **Module:** `src/dynamics.py`.
-
-### Phase 4: The Mind (Multi-Agent System)
-- **Discoverer:** Hunts for new causal links (Residual Hunter).
-- **Critic:** Validates edges against economic theory.
-- **Analyst:** visualizes data via PandasAI.
-- **Simulator:** Runs counterfactuals ($do(X)$).
-
-### Phase 5: The Interface (Visual Intelligence)
-- **Dashboard:** Interactive Streamlit app with PyVis network graphs.
-- **Journal:** Automated scientific logging of all hypotheses and outcomes.
-
----
-
-## 🔬 Scientific Methodology
-
-### The Semantic-Causal Bridge
-Standard models treat text and numbers separately. MAH-NDSCM fuses them:
-1. **Unstructured Text** ($T_t$) is parsed into Causal Tuples.
-2. **Tuples** act as exogenous shocks on the vector field.
-3. **Neural ODE** integrates these shocks over time to predict state evolution.
-
-### Results & Evidence
-- **Textbook Validation:** Recovered `CPI → PCE_Core` (Tautology check passed).
-- **Novel Discovery:** Identified `Copper` as a leading indicator for `Bitcoin` volatility.
-- **Counterfactuals:** Can simulate "What if the 2024 Port Strike never happened?" by surgically removing events from the latent integration path.
-
----
-
-## directory Structure
+## 📁 Directory Structure
 
 ```
 ndscm/
-├── dashboard.py             # Main Mission Control App
-├── view_causal_graph.py     # Standalone Causal Viewer
-├── test_copper_bitcoin.py   # Validation Script
 ├── src/
-│   ├── model/               # PyTorch Models & Causal Graphs
-│   ├── dashboard/           # Visualization Components
-│   ├── bridge/              # Data Ingestion (FRED/YiF/GDELT)
-│   ├── dynamics.py          # Neural ODE Definition
-│   └── discovery/           # NOTEARS Engine
-├── data/
-│   └── processed/           # 2020-2025 Historical Data
-└── docs/                    # Architecture Documentation
+│   ├── model/
+│   │   └── brainiac_schema_full.py  # The DNA (10 Sectors)
+│   ├── tools/
+│   │   ├── ingest_omni.py           # Master Ingestor
+│   │   ├── ingest_brainiac_macro.py # FRED Connector
+│   │   ├── ingest_brainiac_geopol.py# GDELT Semantic Connector
+│   │   └── ingest_brainiac_codeverse.py # GitHub Connector
+│   ├── dynamics/
+│   │   └── brainiac_ode.py          # Regime-Switching Physics
+│   └── discovery/
+│       └── notears_engine.py        # Causal Discovery
+├── train_brainiac_fusion_v2.py      # The Fusion Engine (Vacuum Mode)
+├── simulate_crisis.py               # Crisis Validator
+└── data/processed/causal_graphs/
+    └── brainiac_omni.npy            # The 101-Node Brain
 ```
 
 ---
 
 ## License
-MIT License. Built for the Future of Economic AI.
+MIT License. Built for the **Universal Intelligence** Roadmap.

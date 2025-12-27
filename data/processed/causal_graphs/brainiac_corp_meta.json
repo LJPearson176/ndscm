@@ -1,0 +1,13 @@
+{
+  "sector": "CORP",
+  "nodes": [
+    "GLEN_PRICE",
+    "LMT_PRICE",
+    "MSFT_PRICE",
+    "NVDA_PRICE",
+    "TSMP_PRICE",
+    "XOM_PRICE"
+  ],
+  "sparsity": 0.8611111111111112,
+  "edges": 5
+}

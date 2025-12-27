@@ -1,7 +1,7 @@
 import torch
 import torch.nn.functional as F
 from .attention import CausalAttention
-from .dynamics import NeuralDSCM
+from .dynamics import BrainiacODE
 
 class LocalIndependenceTest:
     """

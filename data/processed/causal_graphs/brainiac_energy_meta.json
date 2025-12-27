@@ -1,0 +1,14 @@
+{
+  "sector": "ENERGY",
+  "nodes": [
+    "GAS_HENRY",
+    "GAS_TTF",
+    "LITHIUM",
+    "OIL_BRENT",
+    "POWER_GER",
+    "POWER_PJM",
+    "URANIUM"
+  ],
+  "sparsity": 0.9183673469387755,
+  "edges": 4
+}
